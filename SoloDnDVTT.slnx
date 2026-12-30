@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SoloDnDVTT.Domain/SoloDnDVTT.Domain.csproj" />
+    <Project Path="src/SoloDnDVTT.Infrastructure/SoloDnDVTT.Infrastructure.csproj" />
+    <Project Path="src/SoloDnDVTT.UI/SoloDnDVTT.UI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SoloDnDVTT.Tests/SoloDnDVTT.Tests.csproj" />
+  </Folder>
+</Solution>

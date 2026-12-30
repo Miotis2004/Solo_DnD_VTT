@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="SoloDnDVTT.UI.Views.PlayPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer>
+        <StackPanel Padding="24" Spacing="16">
+            <InfoBar IsOpen="{Binding StatusVisible}" Severity="Informational"
+                     Title="Status" Message="{Binding StatusMessage}" IsClosable="False" />
+
+            <TextBlock Text="Play Game" Style="{StaticResource TitleTextBlockStyle}" />
+
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Characters -->
+                <StackPanel Grid.Column="0" Spacing="8">
+                    <TextBlock Text="Your Characters" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <ListView ItemsSource="{Binding Characters}"
+                              SelectedItem="{Binding SelectedCharacter, Mode=TwoWay}"
+                              Height="180">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding CharacterClass}" FontSize="12" Opacity="0.7" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+
+                    <Expander Header="Create New Character" IsExpanded="{Binding CreateExpanded, Mode=TwoWay}">
+                        <StackPanel Spacing="8" Margin="0,8,0,0">
+                            <TextBox Header="Name" Text="{Binding NewName, Mode=TwoWay}" />
+                            <ComboBox Header="Class" ItemsSource="{Binding Classes}"
+                                      SelectedItem="{Binding SelectedClass, Mode=TwoWay}" />
+                            <NumberBox Header="Level" Minimum="1" Maximum="20"
+                                       Value="{Binding NewLevel, Mode=TwoWay}" />
+                            <TextBlock Text="Ability Scores (10 = average)" FontWeight="SemiBold" />
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition /> <ColumnDefinition /> <ColumnDefinition />
+                                    <ColumnDefinition /> <ColumnDefinition /> <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                                <NumberBox Grid.Column="0" Header="STR" Minimum="1" Maximum="30" Value="{Binding Str, Mode=TwoWay}" />
+                                <NumberBox Grid.Column="1" Header="DEX" Minimum="1" Maximum="30" Value="{Binding Dex, Mode=TwoWay}" />
+                                <NumberBox Grid.Column="2" Header="CON" Minimum="1" Maximum="30" Value="{Binding Con, Mode=TwoWay}" />
+                                <NumberBox Grid.Column="3" Header="INT" Minimum="1" Maximum="30" Value="{Binding Int, Mode=TwoWay}" />
+                                <NumberBox Grid.Column="4" Header="WIS" Minimum="1" Maximum="30" Value="{Binding Wis, Mode=TwoWay}" />
+                                <NumberBox Grid.Column="5" Header="CHA" Minimum="1" Maximum="30" Value="{Binding Cha, Mode=TwoWay}" />
+                            </Grid>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="Roll 4d6 Drop Lowest" Command="{Binding RollAbilityScoresCommand}" />
+                                <Button Content="Create Character" Style="{StaticResource AccentButtonStyle}" Command="{Binding CreateCharacterCommand}" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+
+                <!-- Campaign / Adventure selection -->
+                <StackPanel Grid.Column="1" Spacing="8">
+                    <TextBlock Text="Campaign &amp; Adventure" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <ComboBox Header="Campaign" ItemsSource="{Binding Campaigns}"
+                              SelectedItem="{Binding SelectedCampaign, Mode=TwoWay}"
+                              DisplayMemberPath="Name" />
+                    <ListView ItemsSource="{Binding Adventures}"
+                              SelectedItem="{Binding SelectedAdventure, Mode=TwoWay}"
+                              Height="180">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Description}" FontSize="12" Opacity="0.7" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <Button Content="Start Adventure" Style="{StaticResource AccentButtonStyle}"
+                            Command="{Binding StartAdventureCommand}" />
+
+                    <StackPanel Spacing="8" Margin="0,16,0,0"
+                                Visibility="{Binding HasActiveSession, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="Unfinished Session" Style="{StaticResource SubtitleTextBlockStyle}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="Resume Session" Command="{Binding ResumeSessionCommand}" />
+                            <Button Content="Abandon Session" Command="{Binding AbandonSessionCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

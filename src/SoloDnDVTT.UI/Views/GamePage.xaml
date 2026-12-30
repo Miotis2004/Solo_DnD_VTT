@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserControl
+    x:Class="SoloDnDVTT.UI.Views.GamePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Padding="16" ColumnSpacing="16" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Card 1: Virtual DM -->
+        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="16">
+            <Grid RowSpacing="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Virtual DM" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <TextBlock Grid.Row="1" Text="{Binding NodeTitle}" FontWeight="SemiBold" FontSize="16" />
+                <TextBlock Grid.Row="2" Text="{Binding Narrative}" TextWrapping="Wrap" />
+                <ListView Grid.Row="3" ItemsSource="{Binding Log}" MaxHeight="160" FontSize="12">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <StackPanel Grid.Row="4" Spacing="8">
+                    <TextBlock Text="{Binding Prompt}" Foreground="#CC7A00" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding FinishText}" Foreground="#2D7D2D" FontWeight="SemiBold"
+                               Visibility="{Binding IsFinished, Converter={StaticResource BoolToVis}}" />
+                    <Button Content="Back to Menu" Command="{Binding BackToMenuCommand}"
+                            Visibility="{Binding IsFinished, Converter={StaticResource BoolToVis}}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Card 2: Actions -->
+        <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource CardBorderStyle}" Padding="16">
+            <Grid RowSpacing="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Actions" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <TextBlock Grid.Row="1" Text="{Binding EnemiesText}" FontSize="12" Opacity="0.8"
+                           Visibility="{Binding HasEnemies, Converter={StaticResource BoolToVis}}" />
+                <ListView Grid.Row="2" ItemsSource="{Binding Actions}" SelectionMode="None">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding Label}"
+                                    Click="ActionButton_Click"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                    Margin="0,2" ToolTipService.ToolTip="{Binding Description}" />
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Border>
+
+        <!-- Card 3: Dice -->
+        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="16">
+            <Grid RowSpacing="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Text="Dice" Style="{StaticResource SubtitleTextBlockStyle}" />
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8">
+                    <Button Content="d4" Command="{Binding RollDiceCommand}" CommandParameter="d4" />
+                    <Button Content="d6" Command="{Binding RollDiceCommand}" CommandParameter="d6" />
+                    <Button Content="d8" Command="{Binding RollDiceCommand}" CommandParameter="d8" />
+                    <Button Content="d10" Command="{Binding RollDiceCommand}" CommandParameter="d10" />
+                    <Button Content="d12" Command="{Binding RollDiceCommand}" CommandParameter="d12" />
+                    <Button Content="d20" Style="{StaticResource AccentButtonStyle}" Command="{Binding RollDiceCommand}" CommandParameter="d20" />
+                    <Button Content="d100" Command="{Binding RollDiceCommand}" CommandParameter="d100" />
+                </StackPanel>
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8">
+                    <ComboBox Header="Tactic" ItemsSource="{Binding Tactics}" SelectedItem="{Binding SelectedTactic, Mode=TwoWay}" Width="160" />
+                    <Button Content="Roll d20" Style="{StaticResource AccentButtonStyle}" Command="{Binding RollDiceCommand}" VerticalAlignment="Bottom" />
+                </StackPanel>
+                <TextBlock Grid.Row="3" Text="{Binding LastRoll}" FontWeight="SemiBold" FontSize="16" />
+                <ListView Grid.Row="4" ItemsSource="{Binding DiceHistory}" FontSize="12">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}" />
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Border>
+
+        <!-- Card 4: Character Sheet -->
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource CardBorderStyle}" Padding="16">
+            <ScrollViewer>
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Character Sheet" Style="{StaticResource SubtitleTextBlockStyle}" />
+                    <TextBlock Text="{Binding CharacterSummary}" FontWeight="SemiBold" FontSize="16" />
+                    <TextBlock Text="{Binding HpText}" />
+                    <TextBlock Text="{Binding AbilitiesText}" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding SpellSlotsText}" />
+                    <TextBlock Text="{Binding InventoryText}" TextWrapping="Wrap" Opacity="0.8" />
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="SoloDnDVTT_UI.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="Solo D&amp;D VTT"
+    mc:Ignorable="d">
+    <Window.SystemBackdrop>
+        <MicaBackdrop />
+    </Window.SystemBackdrop>
+
+    <NavigationView x:Name="RootNav"
+                    ItemInvoked="RootNav_ItemInvoked"
+                    SelectionChanged="RootNav_SelectionChanged"
+                    PaneDisplayMode="Left"
+                    OpenPaneLength="220"
+                    IsSettingsVisible="False"
+                    IsBackButtonVisible="Collapsed">
+        <NavigationView.MenuItems>
+            <NavigationViewItem Content="Play Game" Tag="play">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE71C;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem Content="Admin Data" Tag="admin">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE713;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+        </NavigationView.MenuItems>
+
+        <Grid>
+            <ContentControl HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                            Content="{Binding CurrentView, Mode=OneWay}" />
+        </Grid>
+    </NavigationView>
+</Window>

@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "SoloDnDVTT.UI (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "SoloDnDVTT.UI (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
